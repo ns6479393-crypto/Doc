@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Open Me 💌</title>
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f7e8ff;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.envelope{
+    position:relative;
+    width:300px;
+    height:200px;
+    background:#ffb6c1;
+    cursor:pointer;
+    border-radius:8px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+.flap{
+    position:absolute;
+    top:0;
+    width:0;
+    height:0;
+    border-left:150px solid transparent;
+    border-right:150px solid transparent;
+    border-bottom:100px solid #ff8fab;
+    transform-origin:top;
+    transition:0.6s;
+}
+
+.letter{
+    position:absolute;
+    width:260px;
+    height:160px;
+    background:white;
+    top:20px;
+    left:20px;
+    border-radius:6px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:10px;
+    transform:translateY(40px);
+    transition:0.6s;
+}
+
+.open .flap{
+    transform:rotateX(180deg);
+}
+
+.open .letter{
+    transform:translateY(-80px);
+}
+
+h2{
+    color:#ff4d6d;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="openEnvelope()">
+<div class="flap"></div>
+
+<div class="letter">
+<h2>🎉 Happy Birthday! 🎂<br>
+You mean a lot to me 💜</h2>
+</div>
+
+</div>
+
+<script>
+
+function openEnvelope(){
+document.querySelector(".envelope").classList.toggle("open")
+}
+
+</script>
+
+</body>
+</html>
